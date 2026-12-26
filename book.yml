@@ -1,0 +1,49 @@
+book:
+  title: Go 并发编程
+  en_title: Concurrency in Go
+  edition: 第一版
+  authors: Katherine Cox-Buday
+  publisher: O'Reilly Media, 2017
+  site_url: https://juanniaoxx-books.github.io/Concurrency-in-Go-Chinese/
+  repo: https://github.com/juanniaoxx-books/Concurrency-in-Go-Chinese
+volumes:
+  - "no": 第一卷
+    zh: 概念与建模
+    en: Concepts and Modeling
+  - "no": 第二卷
+    zh: 原语与模式
+    en: Primitives and Patterns
+  - "no": 第三卷
+    zh: 规模与运行时
+    en: Scale and Runtime
+chapters:
+  - num: 1
+    src: c1.md
+    vol: 0
+    zh: 并发导论
+    en: "An Introduction to Concurrency"
+  - num: 2
+    src: c2.md
+    vol: 0
+    zh: "为代码建模：通信顺序进程"
+    en: "Modeling Your Code: Communicating Sequential Processes"
+  - num: 3
+    src: c3.md
+    vol: 1
+    zh: Go 的并发基础构件
+    en: "Go’s Concurrency Building Blocks"
+  - num: 4
+    src: c4.md
+    vol: 1
+    zh: Go 并发模式
+    en: "Concurrency Patterns in Go"
+  - num: 5
+    src: c5.md
+    vol: 2
+    zh: 大规模并发
+    en: "Concurrency at Scale"
+  - num: 6
+    src: c6.md
+    vol: 2
+    zh: goroutine 与 Go 运行时
+    en: "Goroutines and the Go Runtime"

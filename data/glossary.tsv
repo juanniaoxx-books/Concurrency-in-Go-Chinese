@@ -1,0 +1,154 @@
+en	zh	note	chapter
+concurrency	并发	多个活动在同一时间段内推进	1
+race condition	竞争条件	程序结果依赖未受保证的执行顺序	1
+data race	数据竞争	并发读写同一变量且至少一次写，缺少同步	1
+atomicity	原子性	操作在给定上下文中不可分割、不可被打断	1
+atomic operation	原子操作	不会被观察到中间状态的操作	1
+critical section	临界区	必须串行访问共享资源的代码段	1
+memory access synchronization	内存访问同步	用同步原语协调对共享内存的访问	1
+deadlock	死锁	并发进程互相等待对方持有的资源而无法继续	1
+livelock	活锁	并发进程不断尝试却始终无法取得进展	1
+starvation	饥饿	并发进程长期得不到完成工作所需的资源	1
+Moore’s law	摩尔定律	集成电路上的元件数量约每两年翻倍的经验规律	1
+Amdahl’s law	阿姆达尔定律	并行加速比受限于程序中必须串行执行的部分	1
+embarrassingly parallel	易并行	可以轻松拆成大量相互独立任务的问题	1
+scale horizontally	水平扩展	增加程序实例或机器来提升处理能力	1
+cloud computing	云计算	按需获取计算资源的模式	1
+coarse-grained synchronization	粗粒度同步	锁定较大范围以提高吞吐量的同步策略	1
+fine-grained synchronization	细粒度同步	锁定较小范围以改善公平性的同步策略	1
+goroutine	goroutine	由 Go 运行时管理的轻量级并发执行单元	1
+Communicating Sequential Processes	通信顺序进程	以进程和通信刻画并发系统的理论，简称 CSP	2
+process calculus	进程演算	用代数规则描述并发进程交互的形式系统	2
+input/output command	输入/输出命令	CSP 中用于收发消息的通信命令	2
+guarded command	守卫命令	条件成立时才可执行的命令	2
+channel	通道	goroutine 之间通信的同步原语	1
+fork-join model	分叉—汇合模型	父执行流分叉出子执行流，随后在汇合点重新汇合的模型	3
+join point	汇合点	子执行流与父执行流重新汇合的位置	3
+green thread	绿色线程	由语言运行时而非操作系统管理的线程	3
+coroutine	协程	可在多个位置挂起和恢复的并发子程序	3
+preemptive	抢占式	无需协作即可中断并切换执行流	3
+nonpreemptive	非抢占式	只能在约定的安全点暂停或切换执行流	3
+M:N scheduler	M:N 调度器	把 M 个绿色线程（用户级线程）映射到 N 个操作系统线程的调度器	3
+message passing	消息传递	并发单元之间通过交换消息协作	2
+parallelism	并行	多个活动在同一时刻真正同时执行	1
+immutable data	不可变数据	创建后不再修改的数据	4
+lexical scope	词法作用域	由代码文本结构决定的作用域	2
+first-class	一等公民	可以像普通值一样传递和使用的语言构造	2
+WaitGroup	等待组	等待一组并发操作完成的计数同步原语	3
+mutex	互斥锁	同一时刻只允许一个执行流进入临界区的同步原语	2
+reader/writer mutex	读写互斥锁	允许多个读者共享或一个写者独占的锁	3
+condition variable	条件变量	让 goroutine 等待或通知某个事件发生的同步原语	3
+buffered channel	缓冲通道	内部带有固定容量队列的通道	2
+unbuffered channel	无缓冲通道	容量为零、发送和接收必须会合的通道	3
+unidirectional channel	单向通道	只允许发送或只允许接收的通道类型	3
+select statement	select 语句	同时等待多个通道操作并按就绪情况选择分支	3
+GOMAXPROCS	GOMAXPROCS	控制 Go 程序可同时运行用户级代码的逻辑处理器数量	3
+memory synchronization	内存同步	建立跨 goroutine 内存操作先后关系的机制	3
+object pool	对象池	暂存并复用临时对象的同步原语	3
+confinement	约束	只让一个并发单元访问某份数据的做法	1
+ad hoc confinement	临时约束	依靠约定而不是类型或作用域维持的数据约束	4
+lexical confinement	词法约束	利用词法作用域保证数据只暴露给一个并发单元	4
+for-select loop	for-select 循环	在循环中反复使用 select 的常见并发结构	3
+goroutine leak	goroutine 泄漏	goroutine 永久阻塞而无法退出、持续占用资源	3
+or-channel	or 通道	任一输入通道关闭或就绪时就完成的组合模式	4
+or-done-channel	or-done 通道	把普通通道的遍历与取消信号组合起来的模式	4
+tee-channel	tee 通道	把同一个输入流复制给两个下游消费者	4
+bridge-channel	bridge 通道	把多个通道组成的序列串接成单一通道的模式	4
+fan-out	扇出	多个 goroutine 同时从同一通道读取任务	4
+fan-in	扇入	把多个输入通道合并为一个输出通道	4
+pipeline	流水线	把处理过程拆成多个阶段、用通道连接各阶段	1
+pipeline stage	流水线阶段	流水线中只负责一类处理的一步	4
+generator	生成器	把一组值转换为通道输出的函数	4
+queuing	队列化	在流水线中以队列吸收任务突发的做法	4
+bounded queue	有界队列	容量固定的队列	4
+unbounded queue	无界队列	只在受限于内存的范围内扩张的队列	4
+backpressure	背压	下游处理不过来时向上游传递的减速信号	4
+head-of-line blocking	队头阻塞	队伍最前面的慢请求拖住后面所有请求	4
+context	上下文	携带取消信号、截止时间与请求作用域值的接口	2
+cancellation	取消	请求 goroutine 停止正在执行的工作	2
+deadline	截止时间	某项工作必须在此之前完成的时间点	4
+error propagation	错误传播	把错误沿调用链向上传递并附加上下文的过程	5
+well-formed error	结构良好的错误	携带调用者所需上下文和类型的错误	5
+raw error	原始错误	未经处理直接返回给调用方的错误	5
+error wrapping	错误包装	在不丢失原错误的前提下添加上下文信息	5
+timeout	超时	等待超过限定时长后放弃当前操作	2
+heartbeat	心跳	周期性或按需发出的存活与进度信号	5
+interval heartbeat	间隔心跳	按固定时间间隔发送的心跳	5
+replicated request	请求副本	把同一请求发给多个 worker 并采用最快响应	4
+rate limiting	限流	限制单位时间内能处理的请求数量	4
+token bucket	令牌桶	按固定速率补充令牌、按令牌数放行请求的限流算法	5
+leaky bucket	漏桶	以固定速率排出请求的限流算法	5
+load balancing	负载均衡	把工作分散到多个并发单元以平衡负载	6
+unhealthy goroutine	不健康的 goroutine	已经失去响应或无法正常工作的 goroutine	4
+healing	自愈	监控 goroutine 状态并在其异常时重启	5
+duplicate message	重复消息	同一逻辑消息被投递多次	5
+idempotent	幂等	重复执行同一操作仍得到相同结果	5
+scheduler	调度器	决定哪些可运行任务获得处理器时间的运行时组件	3
+work stealing	工作窃取	空闲处理器从其他处理器的队列中窃取任务	6
+task stealing	任务窃取	工作窃取算法中直接窃取整个任务的方式	6
+continuation stealing	延续窃取	工作窃取算法中窃取挂起执行流延续的方式	6
+continuation	延续	保存下来的执行流状态，恢复后可从断点继续	4
+run queue	运行队列	保存等待运行的 goroutine 的队列	6
+deque	双端队列	两端都可插入和移除元素的数据结构	6
+logical processor	逻辑处理器	Go 运行时中绑定线程并调度 goroutine 的处理器	3
+operating system thread	操作系统线程	由内核调度的执行线程	1
+machine	机器	Go 调度器模型中的操作系统线程	1
+processor	处理器	Go 调度器模型中的逻辑处理器	1
+program counter	程序计数器	记录程序下一条待执行指令位置的寄存器	6
+child stealing	子任务窃取	把并发子任务作为可窃取单元的做法	6
+web scale	Web 规模	面向大规模互联网流量的软件规模及其挑战	1
+thread pool	线程池	预先创建并复用一组线程或 goroutine 的执行设施	1
+garbage collector	垃圾回收器	自动回收不再使用内存的运行时组件	1
+Coffman conditions	Coffman 条件	死锁发生所需的互斥、持有并等待、不可抢占、循环等待四个条件	1
+spigot algorithm	水龙头算法	逐个产生数值位的算法	1
+metric	指标	用于观察系统行为的可量化数据	1
+thread-safe	线程安全的	被多个执行流并发访问时仍保持正确的性质	2
+context switching	上下文切换	保存当前执行流状态并切换到另一执行流的过程	2
+anonymous function	匿名函数	没有声明名称的函数表达式	3
+closure	闭包	捕获并持有其词法作用域变量的函数	3
+empty struct	空结构体	不占字段存储空间、常用作信号值的 `struct{}`	3
+garbage collection	垃圾回收	运行时自动回收不可达内存的过程	1
+heap	堆	运行时动态分配对象的内存区域	3
+benchmark	基准测试	测量代码性能的测试	3
+FIFO	先进先出	先进入队列的元素先被取出的顺序	3
+channel ownership	通道所有权	由某个 goroutine 独占通道的创建、写入与关闭	3
+sentinel value	哨兵值	用来表示结束或特殊情况的约定值	3
+premature optimization	过早优化	在没有明确性能证据时仓促实施的优化	2
+reification	具体化	把抽象概念表示为可由程序操作的具体值	4
+monad	单子	把带上下文的值与组合规则封装起来的概念	4
+batch processing	批处理	按批次集中处理数据的做法	4
+stream processing	流处理	逐条处理连续数据流的做法	4
+higher-order function	高阶函数	接收或返回其他函数的函数	4
+type assertion	类型断言	从接口值中断言其具体类型的操作	4
+order-independence	顺序无关性	结果不依赖并发操作交错顺序的性质	4
+multiplexing	多路复用	从多个来源中选择或合并到同一处理通道的做法	1
+Little’s Law	利特尔定律	队列中平均任务数等于到达率与平均停留时间之积	4
+negative feedback loop	负反馈回路	系统根据负载变化反向调节以维持平衡的循环	4
+death spiral	死亡螺旋	系统因不断重试而持续恶化的正反馈循环	4
+ingress	流入率	单位时间内进入系统的请求速率	4
+egress	流出率	单位时间内离开系统的请求速率	4
+persistent queue	持久化队列	把待处理任务保存到可靠存储中的队列	4
+throughput	吞吐量	单位时间内系统完成的工作量	3
+request-scoped data	请求作用域数据	只属于某次请求、随调用链传递的数据	4
+data-bag	数据袋	`context.Context` 中用来携带请求作用域值的部分	4
+comparability	可比较性	两个值能否用 Go 的比较运算符比较的性质	4
+accessor function	访问器函数	从对象或上下文中读取数据的函数	4
+heuristic	经验法则	来自经验、并非严格规则的判断依据	2
+call graph	调用图	以节点和边表示函数调用关系的图	4
+malformed error	格式不正确的错误	不符合调用方所需结构与类型的错误	5
+preemptability	可抢占性	阻塞操作能被取消信号打断的性质	4
+system saturation	系统饱和	负载达到系统处理能力上限的状态	5
+steward	管家	5.6 节中监督并重启受监护 goroutine 的管理器	5
+ward	受监护者	5.6 节中由管家监督、需要保持健康的 goroutine	5
+supervisor	监督者	负责检查并重启其他并发单元的组件	5
+pulse	脉冲	周期性发送的简短心跳信号	5
+access token	访问令牌	用于证明请求访问权限的凭据	5
+burstiness	突发性	请求流量在短时间内集中到达的程度	5
+bucket depth	桶深度	令牌桶可累积的令牌数量	5
+handler	处理程序	接收并处理请求或事件的函数	3
+rate limiter	限流器	限制请求提交或处理速率的组件	5
+aggregate rate limiter	聚合限流器	组合多个限流器以表达复合限流规则的组件	5
+fair scheduling	公平调度	把任务均匀分配给各处理器的朴素调度策略	6
+stalling join	停滞汇合	等待其他 goroutine 完成时暂停当前执行流的汇合	6
+call stack	调用栈	保存函数调用帧的执行栈	4
+base case	基准情形	递归中不再继续展开、可直接返回的输入情况	6
